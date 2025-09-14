@@ -1,0 +1,1005 @@
+{
+	"info": {
+		"_postman_id": "restaurant-api-collection",
+		"name": "Restaurant API Collection",
+		"description": "Complete API collection for Restaurant Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "auth_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "deliveryman_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "kitchen_token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Customer Registration",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "X-localization",
+								"value": "en",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"f_name\": \"John\",\n  \"l_name\": \"Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"phone\": \"+1234567890\",\n  \"password\": \"password123\",\n  \"referral_code\": \"REF123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/registration",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "registration"]
+						}
+					}
+				},
+				{
+					"name": "Customer Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"+1234567890\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Social Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"token\": \"google_access_token\",\n  \"unique_id\": \"google_user_id\",\n  \"email\": \"user@gmail.com\",\n  \"medium\": \"google\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/social-customer-login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "social-customer-login"]
+						}
+					}
+				},
+				{
+					"name": "Check Phone",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"+1234567890\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/check-phone",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "check-phone"]
+						}
+					}
+				},
+				{
+					"name": "Verify Phone",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"+1234567890\",\n  \"token\": \"123456\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/verify-phone",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "verify-phone"]
+						}
+					}
+				},
+				{
+					"name": "Delivery Man Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"+1234567890\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/delivery-man/login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "delivery-man", "login"]
+						}
+					}
+				},
+				{
+					"name": "Kitchen Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email_or_phone\": \"kitchen@restaurant.com\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/kitchen/login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "kitchen", "login"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "Latest Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/products/latest?limit=10&offset=0",
+							"host": ["{{base_url}}"],
+							"path": ["products", "latest"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Popular Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/products/popular?limit=10&offset=0",
+							"host": ["{{base_url}}"],
+							"path": ["products", "popular"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Search Products",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"pizza\",\n  \"limit\": 10,\n  \"offset\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/products/search",
+							"host": ["{{base_url}}"],
+							"path": ["products", "search"]
+						}
+					}
+				},
+				{
+					"name": "Product Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/products/details/1",
+							"host": ["{{base_url}}"],
+							"path": ["products", "details", "1"]
+						}
+					}
+				},
+				{
+					"name": "Submit Product Review",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"product_id\": 1,\n  \"order_id\": 123,\n  \"comment\": \"Great product!\",\n  \"rating\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/products/reviews/submit",
+							"host": ["{{base_url}}"],
+							"path": ["products", "reviews", "submit"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "Place Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cart\": [\n    {\n      \"product_id\": 1,\n      \"price\": 15.99,\n      \"quantity\": 2,\n      \"variation\": [\n        {\n          \"type\": \"size\",\n          \"values\": [\"large\"]\n        }\n      ],\n      \"add_ons\": [\n        {\n          \"id\": 1,\n          \"price\": 2.99\n        }\n      ]\n    }\n  ],\n  \"coupon_code\": \"SAVE10\",\n  \"delivery_address\": {\n    \"contact_person_name\": \"John Doe\",\n    \"contact_person_number\": \"+1234567890\",\n    \"address\": \"123 Main St\",\n    \"latitude\": 40.7128,\n    \"longitude\": -74.0060\n  },\n  \"delivery_time\": \"2024-01-01 12:00:00\",\n  \"delivery_date\": \"2024-01-01\",\n  \"payment_method\": \"cash_on_delivery\",\n  \"order_note\": \"Please ring the doorbell\",\n  \"branch_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/customer/order/place",
+							"host": ["{{base_url}}"],
+							"path": ["customer", "order", "place"]
+						}
+					}
+				},
+				{
+					"name": "Order List",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/customer/order/list?limit=10&offset=0",
+							"host": ["{{base_url}}"],
+							"path": ["customer", "order", "list"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Order Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/customer/order/details?order_id=123",
+							"host": ["{{base_url}}"],
+							"path": ["customer", "order", "details"],
+							"query": [
+								{
+									"key": "order_id",
+									"value": "123"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Track Order",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/customer/order/track?order_id=123",
+							"host": ["{{base_url}}"],
+							"path": ["customer", "order", "track"],
+							"query": [
+								{
+									"key": "order_id",
+									"value": "123"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Cancel Order",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"order_id\": 123,\n  \"reason\": \"Changed my mind\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/customer/order/cancel",
+							"host": ["{{base_url}}"],
+							"path": ["customer", "order", "cancel"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Customer Profile",
+			"item": [
+				{
+					"name": "Get Customer Info",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/customer/info",
+							"host": ["{{base_url}}"],
+							"path": ["customer", "info"]
+						}
+					}
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"f_name\": \"John\",\n  \"l_name\": \"Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"phone\": \"+1234567890\",\n  \"image\": \"base64_encoded_image_data\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/customer/update-profile",
+							"host": ["{{base_url}}"],
+							"path": ["customer", "update-profile"]
+						}
+					}
+				},
+				{
+					"name": "Add Address",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"contact_person_name\": \"John Doe\",\n  \"contact_person_number\": \"+1234567890\",\n  \"address\": \"123 Main St, City, State\",\n  \"address_type\": \"home\",\n  \"latitude\": 40.7128,\n  \"longitude\": -74.0060\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/customer/address/add",
+							"host": ["{{base_url}}"],
+							"path": ["customer", "address", "add"]
+						}
+					}
+				},
+				{
+					"name": "Address List",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/customer/address/list",
+							"host": ["{{base_url}}"],
+							"path": ["customer", "address", "list"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Delivery Man",
+			"item": [
+				{
+					"name": "Get Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{deliveryman_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/delivery-man/profile",
+							"host": ["{{base_url}}"],
+							"path": ["delivery-man", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Current Orders",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{deliveryman_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/delivery-man/current-orders",
+							"host": ["{{base_url}}"],
+							"path": ["delivery-man", "current-orders"]
+						}
+					}
+				},
+				{
+					"name": "Update Order Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{deliveryman_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"order_id\": 123,\n  \"status\": \"delivered\",\n  \"otp\": \"1234\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/delivery-man/update-order-status",
+							"host": ["{{base_url}}"],
+							"path": ["delivery-man", "update-order-status"]
+						}
+					}
+				},
+				{
+					"name": "Record Location",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{deliveryman_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"order_id\": 123,\n  \"latitude\": 40.7128,\n  \"longitude\": -74.0060,\n  \"heading\": 90\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/delivery-man/record-location-data",
+							"host": ["{{base_url}}"],
+							"path": ["delivery-man", "record-location-data"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Kitchen",
+			"item": [
+				{
+					"name": "Kitchen Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{kitchen_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/kitchen/profile",
+							"host": ["{{base_url}}"],
+							"path": ["kitchen", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Order List",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{kitchen_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/kitchen/order/list?limit=10&offset=0",
+							"host": ["{{base_url}}"],
+							"path": ["kitchen", "order", "list"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Change Order Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{kitchen_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"order_id\": 123,\n  \"status\": \"cooking\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/kitchen/order/status",
+							"host": ["{{base_url}}"],
+							"path": ["kitchen", "order", "status"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Categories & Branches",
+			"item": [
+				{
+					"name": "Get Categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/categories",
+							"host": ["{{base_url}}"],
+							"path": ["categories"]
+						}
+					}
+				},
+				{
+					"name": "Get Category Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/categories/products/1?limit=10&offset=0",
+							"host": ["{{base_url}}"],
+							"path": ["categories", "products", "1"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Branches",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/branch/list",
+							"host": ["{{base_url}}"],
+							"path": ["branch", "list"]
+						}
+					}
+				},
+				{
+					"name": "Get Branch Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/branch/products?branch_id=1&limit=10&offset=0",
+							"host": ["{{base_url}}"],
+							"path": ["branch", "products"],
+							"query": [
+								{
+									"key": "branch_id",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Coupons & Loyalty",
+			"item": [
+				{
+					"name": "Get Coupons",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/coupon/list?limit=10&offset=0",
+							"host": ["{{base_url}}"],
+							"path": ["coupon", "list"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Apply Coupon",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/coupon/apply?coupon_code=SAVE10&order_amount=50",
+							"host": ["{{base_url}}"],
+							"path": ["coupon", "apply"],
+							"query": [
+								{
+									"key": "coupon_code",
+									"value": "SAVE10"
+								},
+								{
+									"key": "order_amount",
+									"value": "50"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Loyalty Point Transactions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/customer/loyalty-point-transactions?limit=10&offset=0",
+							"host": ["{{base_url}}"],
+							"path": ["customer", "loyalty-point-transactions"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Wallet Transactions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/customer/wallet-transactions?limit=10&offset=0",
+							"host": ["{{base_url}}"],
+							"path": ["customer", "wallet-transactions"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Configuration",
+			"item": [
+				{
+					"name": "Get Configuration",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/config",
+							"host": ["{{base_url}}"],
+							"path": ["config"]
+						}
+					}
+				},
+				{
+					"name": "Get Delivery Fee",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/config/delivery-fee?distance=5",
+							"host": ["{{base_url}}"],
+							"path": ["config", "delivery-fee"],
+							"query": [
+								{
+									"key": "distance",
+									"value": "5"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Notifications",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/notifications?limit=10&offset=0",
+							"host": ["{{base_url}}"],
+							"path": ["notifications"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Banners",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/banners",
+							"host": ["{{base_url}}"],
+							"path": ["banners"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Table Management",
+			"item": [
+				{
+					"name": "Get Tables",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/table/list?branch_id=1",
+							"host": ["{{base_url}}"],
+							"path": ["table", "list"],
+							"query": [
+								{
+									"key": "branch_id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Place Table Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"table_id\": 1,\n  \"customer_name\": \"John Doe\",\n  \"customer_phone\": \"+1234567890\",\n  \"cart\": [\n    {\n      \"product_id\": 1,\n      \"price\": 15.99,\n      \"quantity\": 2\n    }\n  ],\n  \"payment_method\": \"cash\",\n  \"order_note\": \"Table order\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/table/order/place",
+							"host": ["{{base_url}}"],
+							"path": ["table", "order", "place"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
