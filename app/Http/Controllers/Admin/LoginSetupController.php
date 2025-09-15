@@ -20,14 +20,14 @@ class LoginSetupController extends Controller
 
     public function loginSetup()
     {
-        $loginOptionsValue = $this->loginSetup->where(['key' => 'login_options'])?->first()->value;
+        $loginOptionsValue = $this->loginSetup->where(['key' => 'login_options'])->first()?->value;
         $loginOptions = json_decode($loginOptionsValue);
 
-        $socialMediaLoginValue = $this->loginSetup->where(['key' => 'social_media_for_login'])?->first()->value;
+        $socialMediaLoginValue = $this->loginSetup->where(['key' => 'social_media_for_login'])->first()?->value;
         $socialMediaLoginOptions = json_decode($socialMediaLoginValue);
 
-        $emailVerification = (int) $this->loginSetup->where(['key' => 'email_verification'])?->first()->value ?? 0;
-        $phoneVerification = (int) $this->loginSetup->where(['key' => 'phone_verification'])?->first()->value ?? 0;
+        $emailVerification = (int) ($this->loginSetup->where(['key' => 'email_verification'])->first()?->value ?? 0);
+        $phoneVerification = (int) ($this->loginSetup->where(['key' => 'phone_verification'])->first()?->value ?? 0);
         return view('admin-views.business-settings.login-setup', compact('emailVerification', 'phoneVerification', 'loginOptions', 'socialMediaLoginOptions'));
     }
 

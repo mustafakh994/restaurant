@@ -108,8 +108,8 @@ class CustomerAuthController extends Controller
             $this->sendNotificationToReferralUser(referredUser: $refer_user);
         }
 
-        $emailVerification = (int) $this->loginSetup->where(['key' => 'email_verification'])?->first()->value ?? 0;
-        $phoneVerification = (int) $this->loginSetup->where(['key' => 'phone_verification'])?->first()->value ?? 0;
+        $emailVerification = (int) ($this->loginSetup->where(['key' => 'email_verification'])->first()?->value ?? 0);
+        $phoneVerification = (int) ($this->loginSetup->where(['key' => 'phone_verification'])->first()?->value ?? 0);
 
         if ($phoneVerification && !$user->is_phone_verified) {
             return response()->json(['temporary_token' => $temporaryToken], 200);
@@ -174,7 +174,7 @@ class CustomerAuthController extends Controller
             return response()->json(['errors' => Helpers::error_processor($validator)], 403);
         }
 
-        $phoneVerification = (int) $this->loginSetup->where(['key' => 'phone_verification'])?->first()->value ?? 0;
+        $phoneVerification = (int) ($this->loginSetup->where(['key' => 'phone_verification'])->first()?->value ?? 0);
 
         if ($phoneVerification == 1) {
 
@@ -246,7 +246,7 @@ class CustomerAuthController extends Controller
             return response()->json(['errors' => Helpers::error_processor($validator)], 403);
         }
 
-        $emailVerification = (int) $this->loginSetup->where(['key' => 'email_verification'])?->first()->value ?? 0;
+        $emailVerification = (int) ($this->loginSetup->where(['key' => 'email_verification'])->first()?->value ?? 0);
 
         if ($emailVerification == 1) {
 
@@ -557,7 +557,7 @@ class CustomerAuthController extends Controller
             if (auth()->attempt($data)) {
                 $temporaryToken = Str::random(40);
 
-                $phoneVerification = (int) $this->loginSetup->where(['key' => 'phone_verification'])?->first()->value ?? 0;
+                $phoneVerification = (int) ($this->loginSetup->where(['key' => 'phone_verification'])->first()?->value ?? 0);
 
                 if ($phoneVerification && !$user->is_phone_verified) {
                     return response()->json(['temporary_token' => $temporaryToken, 'status' => false], 200);
@@ -1042,7 +1042,7 @@ class CustomerAuthController extends Controller
         $user->login_medium = 'social';
         $user->save();
 
-        $phoneVerificationStatus = (int) $this->loginSetup->where(['key' => 'phone_verification'])?->first()->value ?? 0;
+        $phoneVerificationStatus = (int) ($this->loginSetup->where(['key' => 'phone_verification'])->first()?->value ?? 0);
         if ($phoneVerificationStatus){
             return response()->json(['temp_token' => $temporaryToken, 'status' => false], 200);
         }
